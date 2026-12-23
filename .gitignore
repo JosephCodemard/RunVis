@@ -6,3 +6,6 @@ samples/
 Screenshot*.png
 test-results/
 playwright-report/
+
+# Private notes, never published
+*.internal.*

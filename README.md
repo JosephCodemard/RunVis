@@ -95,4 +95,8 @@ npm run samples           # synthetic example files, into samples/
 
 Pushing to `main` publishes the website through GitHub Actions.
 
+## Licence
+
+The code is [MIT licensed](LICENSE). Map data, imagery and weather have their own terms, listed above.
+
 Built with [MapLibre GL JS](https://maplibre.org), [Mediabunny](https://mediabunny.dev), React and Vite.
