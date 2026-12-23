@@ -6,6 +6,14 @@ Turn a run or walk into a 3D flythrough video, entirely in your browser.
 
 ![RunVis playing a demo run over 3D buildings and parkland](docs/screenshot.jpg)
 
+## About
+
+This is just a little personal project, made to create animations of my own runs. AI (Claude Code) was used to
+rebuild and test it, so treat it accordingly: it comes with no guarantees.
+
+Found a bug, or have an idea? Feel free to
+[open an issue](https://github.com/JosephCodemard/RunVis/issues) with problems, improvements or feature requests.
+
 ## Features
 
 - Opens **GPX, TCX and FIT** files (Strava, Garmin, Coros, Apple Watch and others)
