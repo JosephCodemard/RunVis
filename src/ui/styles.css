@@ -1,0 +1,155 @@
+:root {
+  --bg: #0e1013;
+  --surface: #171a1f;
+  --line: #272b33;
+  --text: #eceef1;
+  --muted: #8b929d;
+  --accent: #ff6a3d;
+  --hover: #262b33;
+  --track: #3a404b;
+  --played: #5a3125;
+  --error: #ff8a80;
+  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --line: #dddcd7;
+  --text: #191b1f;
+  --muted: #676d77;
+  --accent: #f4592a;
+  --hover: #eceae5;
+  --track: #d5d3cd;
+  --played: #f9c4b1;
+  --error: #b3261e;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+h1, h2 { margin: 0; font-weight: 600; letter-spacing: -0.02em; }
+.muted { color: var(--muted); }
+.fine { color: var(--muted); font-size: 12px; }
+.error { color: var(--error); }
+button, .button, select {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { border-color: var(--muted); }
+button:disabled { opacity: 0.45; cursor: default; }
+.primary { background: var(--accent); border-color: var(--accent); color: #15100e; font-weight: 600; }
+.link { background: none; border: 0; padding: 0; color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type='checkbox'], progress { accent-color: var(--accent); }
+input[type='range'] { appearance: none; -webkit-appearance: none; height: 18px; background: transparent; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border: 0; border-radius: 50%; background: var(--accent); }
+input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--accent); }
+
+.landing { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 24px; text-align: center; }
+.landing h1 { font-size: 40px; }
+.corner { position: absolute; top: 12px; right: 12px; }
+.icon { width: 36px; padding: 0; flex: none; display: grid; place-items: center; align-self: stretch; min-height: 35px; }
+.icon svg { width: 17px; height: 17px; fill: currentColor; }
+.text { width: 100%; margin-top: 8px; padding: 6px 10px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.drop { display: flex; flex-direction: column; gap: 4px; width: min(420px, 100%); margin: 24px 0 8px; padding: 40px 20px; border: 1px dashed var(--muted); border-radius: 16px; cursor: pointer; }
+.drop:hover, .drop.over, .drop:focus-within { border-color: var(--accent); background: var(--surface); }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.landing .fine { max-width: 420px; margin-top: 24px; }
+.landing .links { display: flex; gap: 16px; margin-top: 0; }
+.links a { color: inherit; }
+.guide { width: min(420px, 100%); border-top: 0; padding-top: 0; margin-top: 12px; }
+.guide summary { text-align: center; }
+.guide ol { text-align: left; padding-left: 20px; }
+.guide img { display: block; width: min(300px, 100%); height: auto; margin: 12px auto 0; border: 1px solid var(--line); border-radius: 10px; }
+
+.viewer { height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+header h1 { flex: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.body { flex: 1; min-height: 0; display: flex; position: relative; }
+.area { flex: 1; min-width: 0; min-height: 0; position: relative; margin: 0 12px; }
+.stage { position: absolute; inset: 0; margin: auto; border-radius: 12px; overflow: hidden; background: #e9e7e0; }
+.map { position: absolute; inset: 0; }
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.recentre { position: absolute; right: 12px; top: 12px; }
+
+.panel { width: 280px; overflow-y: auto; padding: 4px 14px 14px; display: flex; flex-direction: column; gap: 16px; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend, .slider span, .row span { color: var(--muted); font-size: 12px; padding: 0; }
+legend { margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { padding: 4px 10px; }
+.chips.pairs { display: grid; grid-template-columns: 1fr 1fr; }
+.chips button[aria-pressed='true'], header button[aria-pressed='true'] { border-color: var(--text); }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.chips button[aria-pressed='true'] { background: var(--hover); border-color: var(--text); }
+.locked span { display: block; filter: blur(1.6px); user-select: none; }
+.locked:disabled { opacity: 0.6; cursor: not-allowed; }
+.locked:hover { border-color: var(--line); }
+fieldset .fine { margin: 6px 0 0; }
+fieldset .text + .chips { margin-top: 8px; }
+.shape small { display: block; font-size: 11px; color: var(--muted); }
+.slider { display: flex; flex-direction: column; gap: 4px; }
+.slider span { display: flex; justify-content: space-between; }
+.slider em { font-style: normal; color: var(--text); }
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+details[open] { display: flex; flex-direction: column; }
+summary { cursor: pointer; color: var(--muted); }
+details > :not(summary) { margin: 12px 0 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row select { min-width: 0; max-width: 180px; }
+
+footer { display: flex; align-items: center; gap: 14px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.play { width: 42px; height: 42px; border-radius: 50%; padding: 0; flex: none; display: grid; place-items: center; }
+.play svg { width: 16px; fill: currentColor; }
+.scrub { flex: 1; min-width: 80px; position: relative; height: 42px; }
+.scrub svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scrub input { position: absolute; left: 0; bottom: 0; width: 100%; margin: 0; }
+.profile { fill: var(--hover); }
+.profile.done { fill: var(--played); }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.legend { width: 150px; font-size: 11px; color: var(--muted); }
+.legend i { display: block; height: 4px; border-radius: 2px; margin: 2px 0; }
+.legend small { display: flex; justify-content: space-between; }
+.legend b { font-weight: 400; }
+
+.modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(5, 6, 8, 0.75); }
+.modal > div { width: min(440px, 100%); max-height: 100%; overflow: auto; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+.modal progress { width: 100%; margin-top: 16px; }
+.modal video { width: 100%; max-height: 60dvh; border-radius: 8px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
+/* Larger targets for fingers. */
+@media (pointer: coarse) {
+  button, .button, select { min-height: 40px; }
+  input[type='range'] { height: 28px; }
+  input[type='checkbox'] { width: 22px; height: 22px; }
+}
+
+/* Narrow screens: settings sit below the preview, so changes stay visible. */
+@media (max-width: 800px) {
+  .body { flex-direction: column; }
+  .panel { width: auto; flex: 0 0 46%; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; }
+  .clock { display: none; }
+  footer { flex-wrap: wrap; row-gap: 6px; }
+  .legend { order: -1; width: 100%; display: flex; align-items: center; gap: 8px; }
+  .legend i { flex: 1; margin: 0; }
+  .legend small { display: contents; }
+  .legend small b:first-child { order: -1; }
+  .legend > span { order: -2; }
+}
+
+/* Phones held sideways. */
+@media (max-height: 500px) {
+  header, footer { padding-top: 6px; padding-bottom: 6px; }
+  .legend { display: none; }
+}
